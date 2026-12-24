@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-24
+### Added
+- Added `PagePaginate.PaginateAsync` in the `IATec.Shared.EF.Repository.Extensions` namespace.
+- Added database-side expression projection, asynchronous EF Core execution, cancellation support and validation for page parameters.
+- Added `IATec.Shared.Application` 3.0.0 as the source of `FilterParams` and `Page<T>`.
+- Multi-targeted the package for `net9.0`/EF Core 9 and `net10.0`/EF Core 10 so MySQL/Pomelo and PostgreSQL/Npgsql can be tested against compatible provider versions.
+- Added real-database integration test projects for PostgreSQL and MySQL using Testcontainers.
+
+### Changed
+- `IATec.Shared.Persistence.EF` now publishes as `IATec.Shared.EF.Repository` version `1.4.0`.
+
 ## [1.2.0] - 2026-05-21
 
 ### Added
