@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [1.4.1-rc.1] - 2026-12-24
+
+### Added
+- Added `samples/IATec.Shared.Persistence.EF.Samples`, a runnable example for `Ordering` and both `PaginateAsync` overloads.
+
+### Changed
+- Moved package version ownership to `eng/versions.json`, matching the independent package versioning convention used by `IATec.Shared.Net.Report`.
+- Centralized dependency versions in `Directory.Packages.props` and committed restore lock files.
+- Updated package metadata to include the root README and MIT license expression.
+- Updated the README with the Samples entry point, version source, provider matrix and API coverage.
+
 ## [1.4.0] - 2026-12-24
 ### Added
 - Added `PagePaginate.PaginateAsync` in the `IATec.Shared.EF.Repository.Extensions` namespace.
@@ -15,6 +28,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - `IATec.Shared.Persistence.EF` now publishes as `IATec.Shared.EF.Repository` version `1.4.0`.
+
+## [1.3.0-RC1] - 2026-11-04
+
+### Changed
+- Removed `ILogDispatcher` from the `GenericWriteRepository` constructor. Audit coordination was moved out of the core repository library so the repository remains responsible only for persistence operations.
+
+## [1.3.0] - 2026-09-22
+
+### Fixed
+- Fixed audit owner resolution for added entities: the owner is now resolved after persistence, when database-generated identity values are available, while log content is captured before saving for deleted entities.
 
 ## [1.2.0] - 2026-05-21
 

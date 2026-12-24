@@ -30,7 +30,7 @@ This library provides generic repository patterns, transaction management, and q
 Add the package reference to your `.csproj`:
 
 ```xml
-<PackageReference Include="IATec.Shared.EF.Repository" Version="1.4.0" />
+<PackageReference Include="IATec.Shared.EF.Repository" Version="1.4.1-rc.1" />
 ```
 
 ---
@@ -41,9 +41,15 @@ Add the package reference to your `.csproj`:
 |---------|---------|
 | `Microsoft.EntityFrameworkCore` | `9.0.12` (`net9.0`) / `10.0.8` (`net10.0`) |
 | `FluentResults` | `4.0.0` |
-| `IATec.Shared.Application` | `3.0.0` |
+| `IATec.Shared.Application` | `3.0.1-rc.1` |
 | `IATec.Shared.Domain` | `2.0.0` |
 | `IATec.Shared.Domain.EF` | `1.3.0` |
+
+---
+
+## Versioning
+
+The package version is the value for `IATec.Shared.EF.Repository` in `eng/versions.json`. Dependency versions are centralized in `Directory.Packages.props` and restored with lock files. Package changes are recorded in `CHANGELOG.md` using independent Semantic Versioning entries.
 
 ---
 
@@ -117,7 +123,15 @@ var result = await query
 
 `PaginateAsync` executes the count and page queries asynchronously, applies the selector in the EF Core query, and rejects negative pages, non-positive limits and overflowing offsets.
 
-### 5. Integration tests
+### 5. Samples
+
+`samples/IATec.Shared.Persistence.EF.Samples` is a runnable console project demonstrating `Ordering` and both `PaginateAsync` overloads.
+
+```bash
+dotnet run --project samples/IATec.Shared.Persistence.EF.Samples
+```
+
+### 6. Integration tests
 
 The solution contains real-database test projects:
 

@@ -18,6 +18,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IATec.Shared.Persistence.EF
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IATec.Shared.Persistence.EF.Tests.PostgreSql", "tests\IATec.Shared.Persistence.EF.Tests.PostgreSql\IATec.Shared.Persistence.EF.Tests.PostgreSql.csproj", "{2C131D06-678F-4110-BC76-F6D771C571EC}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Samples", "Samples", "{5D20AA90-6969-D8BD-9DCD-8634F4692FDA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IATec.Shared.Persistence.EF.Samples", "samples\IATec.Shared.Persistence.EF.Samples\IATec.Shared.Persistence.EF.Samples.csproj", "{03EEDCB7-8FA8-45E9-942C-F2AF58C9D48C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -48,6 +52,10 @@ Global
 		{2C131D06-678F-4110-BC76-F6D771C571EC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2C131D06-678F-4110-BC76-F6D771C571EC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2C131D06-678F-4110-BC76-F6D771C571EC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{03EEDCB7-8FA8-45E9-942C-F2AF58C9D48C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{03EEDCB7-8FA8-45E9-942C-F2AF58C9D48C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{03EEDCB7-8FA8-45E9-942C-F2AF58C9D48C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{03EEDCB7-8FA8-45E9-942C-F2AF58C9D48C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -56,5 +64,6 @@ Global
 		{6C8DD48F-9B0C-4FFC-B2BD-FFD76FD25E2A} = {5603A7EB-1234-45DA-99FB-898292E6E25A}
 		{F8A6B37D-316D-4EDB-8CAE-3E5A4921552D} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{2C131D06-678F-4110-BC76-F6D771C571EC} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{03EEDCB7-8FA8-45E9-942C-F2AF58C9D48C} = {5D20AA90-6969-D8BD-9DCD-8634F4692FDA}
 	EndGlobalSection
 EndGlobal
