@@ -7,27 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.4.0-rc.2] - 2026-12-28
+## [2.0.0-rc.1] - 2026-12-28
 
-Release candidate that fixes the EF Core dependency of `1.4.0-rc.1`. There is no public API change.
+Release candidate of 2.0.0, the first major version after `1.2.0`, the last stable version. It depends on the prerelease `IATec.Shared.Application` 3.0.0-rc.1.
 
-### Fixed
+> **Do not use `1.4.0-rc.1` or `1.4.0-rc.2`.** They were published to the feed with a wrong version number: they contain breaking changes relative to `1.2.0` and therefore needed a major version. Their content is the same as this release candidate, except that `1.4.0-rc.1` requires EF Core 10 on `net10.0` and both depend on `IATec.Shared.Application` 3.0.1-rc.x. This release candidate supersedes them.
 
-- `1.4.0-rc.1` could not be used by a `net10.0` project with EF Core 9, such as a project created from `IATec.Standard.Net.Api.MySql` (`net10.0`, EF Core 9.0.12, Pomelo 9.0.0). Its `net10.0` dependency group required `Microsoft.EntityFrameworkCore` 10.0.8. A project that referenced EF Core 9 directly failed to restore with `NU1605`. A project that referenced only Pomelo 9 restored and built, then failed at run time with `MissingMethodException`.
+### Breaking changes since 1.2.0
 
-### Changed
-
-- The `net10.0` target now requires `Microsoft.EntityFrameworkCore` 9.0.12 or later, the same minimum as the `net9.0` target, instead of 10.0.8. The database provider of the consuming project decides whether EF Core 9 or EF Core 10 is restored. A `net10.0` project that relied on this package to bring EF Core 10.0.8 now gets the version required by its provider (10.0.4 with Npgsql 10.0.2) and must reference `Microsoft.EntityFrameworkCore` directly to use another version.
-- The MySQL integration tests also run on `net10.0` with EF Core 9 and Pomelo 9.
-
-## [1.4.0-rc.1] - 2026-12-28
-
-Release candidate of 1.4.0 and the first version published after `1.3.0-RC1`. It depends on the prerelease `IATec.Shared.Application` 3.0.1-rc.1.
+- **BREAKING**: `GenericWriteRepository<T>` no longer receives an `ILogDispatcher`; its only constructor parameter is the `DbContext`. This change was first published in `1.3.0-RC1`. Repositories that pass an `ILogDispatcher` to the base constructor must remove that argument. Auditing is provided by the separate `IATec.Shared.Persistence.EF.AuditOutbox` package.
+- On `net10.0` the package requires `Microsoft.EntityFrameworkCore` 9.0.12 or later instead of 10.0.8, the same minimum as `net9.0`. The database provider of the consuming project decides whether EF Core 9 or EF Core 10 is restored. A `net10.0` project that relied on this package to bring EF Core 10.0.8 now gets the version required by its provider (10.0.4 with Npgsql 10.0.2) and must reference `Microsoft.EntityFrameworkCore` directly to use another version.
 
 ### Added
 
 - `PagePaginate.PaginateAsync` in the `IATec.Shared.EF.Repository.Extensions` namespace, with one overload that keeps the item type and one that projects with a selector. Both run `CountAsync` and `ToListAsync`, accept a `CancellationToken` and return `Result<Page<T>>`. The selector is an `Expression<Func<TSource, TResult>>` applied before `Skip`/`Take`. A negative page, a non-positive limit or an offset above `int.MaxValue` returns a failed `Result`.
-- `net9.0` target with EF Core 9.0.12, next to the existing `net10.0` target with EF Core 10.0.8, so the package works with providers that only support EF Core 9 (Pomelo MySQL).
+- `net9.0` target, next to the existing `net10.0` target. Both require EF Core 9.0.12 or later, so the package works with providers that only support EF Core 9 (Pomelo MySQL) and with EF Core 10 providers (Npgsql 10).
 - Package dependencies on `IATec.Shared.Application` (source of `FilterParams` and `Page<T>`) and `FluentResults` 4.0.0.
 - Integration tests against real PostgreSQL and MySQL databases (Testcontainers) in `tests/`. They run locally and are not part of `azure-pipelines.yml`.
 - `samples/IATec.Shared.Persistence.EF.Samples`, a runnable example for `Ordering` and both `PaginateAsync` overloads.
@@ -37,6 +31,7 @@ Release candidate of 1.4.0 and the first version published after `1.3.0-RC1`. It
 
 - The package version is read from `eng/versions.json` (same convention as `IATec.Shared.Net.Report`) instead of the project file.
 - Dependency versions are centralized in `Directory.Packages.props` and restored with committed lock files.
+- The MySQL integration tests also run on `net10.0` with EF Core 9 and Pomelo 9.
 
 ## [1.3.0-RC1] - 2026-11-04
 

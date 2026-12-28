@@ -13,9 +13,9 @@
       },
       "IATec.Shared.Application": {
         "type": "Direct",
-        "requested": "[3.0.1-rc.1, )",
-        "resolved": "3.0.1-rc.1",
-        "contentHash": "UYzOaPRqwbyOCfyRRL718d1O76tHWqNS1+W4L/vIbAKN5L2d7Mqq8yOQciFi2Tuy67r+COlxrIM8MCQNRG7hBQ=="
+        "requested": "[3.0.0-rc.1, )",
+        "resolved": "3.0.0-rc.1",
+        "contentHash": "5aJ9JkTWQ2k68/zPZvgn32LNPMfD5JK4HT6zgPL9qlvZan5reqVqwKylEw4PYMydl3mFyRB9qPX5W5MRvWotgQ=="
       },
       "IATec.Shared.Domain": {
         "type": "Direct",
@@ -147,9 +147,9 @@
       },
       "IATec.Shared.Application": {
         "type": "Direct",
-        "requested": "[3.0.1-rc.1, )",
-        "resolved": "3.0.1-rc.1",
-        "contentHash": "UYzOaPRqwbyOCfyRRL718d1O76tHWqNS1+W4L/vIbAKN5L2d7Mqq8yOQciFi2Tuy67r+COlxrIM8MCQNRG7hBQ=="
+        "requested": "[3.0.0-rc.1, )",
+        "resolved": "3.0.0-rc.1",
+        "contentHash": "5aJ9JkTWQ2k68/zPZvgn32LNPMfD5JK4HT6zgPL9qlvZan5reqVqwKylEw4PYMydl3mFyRB9qPX5W5MRvWotgQ=="
       },
       "IATec.Shared.Domain": {
         "type": "Direct",

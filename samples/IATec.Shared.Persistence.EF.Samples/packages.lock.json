@@ -114,7 +114,7 @@
         "type": "Project",
         "dependencies": {
           "FluentResults": "[4.0.0, )",
-          "IATec.Shared.Application": "[3.0.1-rc.1, )",
+          "IATec.Shared.Application": "[3.0.0-rc.1, )",
           "IATec.Shared.Domain": "[2.0.0, )",
           "IATec.Shared.Domain.EF": "[1.3.0, )",
           "Microsoft.EntityFrameworkCore": "[9.0.12, )"
@@ -131,9 +131,9 @@
       },
       "IATec.Shared.Application": {
         "type": "CentralTransitive",
-        "requested": "[3.0.1-rc.1, )",
-        "resolved": "3.0.1-rc.1",
-        "contentHash": "UYzOaPRqwbyOCfyRRL718d1O76tHWqNS1+W4L/vIbAKN5L2d7Mqq8yOQciFi2Tuy67r+COlxrIM8MCQNRG7hBQ=="
+        "requested": "[3.0.0-rc.1, )",
+        "resolved": "3.0.0-rc.1",
+        "contentHash": "5aJ9JkTWQ2k68/zPZvgn32LNPMfD5JK4HT6zgPL9qlvZan5reqVqwKylEw4PYMydl3mFyRB9qPX5W5MRvWotgQ=="
       },
       "IATec.Shared.Domain": {
         "type": "CentralTransitive",

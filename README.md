@@ -30,7 +30,7 @@ This library provides generic repository patterns, transaction management, and q
 Add the package reference to your `.csproj`:
 
 ```xml
-<PackageReference Include="IATec.Shared.EF.Repository" Version="1.4.0-rc.2" />
+<PackageReference Include="IATec.Shared.EF.Repository" Version="2.0.0-rc.1" />
 ```
 
 ---
@@ -41,7 +41,7 @@ Add the package reference to your `.csproj`:
 |---------|---------|
 | `Microsoft.EntityFrameworkCore` | `9.0.12` (on `net9.0` and on `net10.0`) |
 | `FluentResults` | `4.0.0` |
-| `IATec.Shared.Application` | `3.0.1-rc.1` |
+| `IATec.Shared.Application` | `3.0.0-rc.1` |
 | `IATec.Shared.Domain` | `2.0.0` |
 | `IATec.Shared.Domain.EF` | `1.3.0` |
 
