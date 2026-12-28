@@ -352,7 +352,7 @@
         "type": "CentralTransitive",
         "requested": "[3.0.1-rc.1, )",
         "resolved": "3.0.1-rc.1",
-        "contentHash": "s9yyb4Ro7g6Wan9oNxzuXbS3B6oT4AOASiagsrdeLARMZ4s9o46DVe1W4p/cnyzlQeQBiauC9rFuLjlMlTxEbA=="
+        "contentHash": "UYzOaPRqwbyOCfyRRL718d1O76tHWqNS1+W4L/vIbAKN5L2d7Mqq8yOQciFi2Tuy67r+COlxrIM8MCQNRG7hBQ=="
       },
       "IATec.Shared.Domain": {
         "type": "CentralTransitive",
