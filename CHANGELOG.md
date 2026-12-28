@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0-rc.2] - 2026-12-28
+
+Release candidate that fixes the EF Core dependency of `1.4.0-rc.1`. There is no public API change.
+
+### Fixed
+
+- `1.4.0-rc.1` could not be used by a `net10.0` project with EF Core 9, such as a project created from `IATec.Standard.Net.Api.MySql` (`net10.0`, EF Core 9.0.12, Pomelo 9.0.0). Its `net10.0` dependency group required `Microsoft.EntityFrameworkCore` 10.0.8. A project that referenced EF Core 9 directly failed to restore with `NU1605`. A project that referenced only Pomelo 9 restored and built, then failed at run time with `MissingMethodException`.
+
+### Changed
+
+- The `net10.0` target now requires `Microsoft.EntityFrameworkCore` 9.0.12 or later, the same minimum as the `net9.0` target, instead of 10.0.8. The database provider of the consuming project decides whether EF Core 9 or EF Core 10 is restored. A `net10.0` project that relied on this package to bring EF Core 10.0.8 now gets the version required by its provider (10.0.4 with Npgsql 10.0.2) and must reference `Microsoft.EntityFrameworkCore` directly to use another version.
+- The MySQL integration tests also run on `net10.0` with EF Core 9 and Pomelo 9.
+
 ## [1.4.0-rc.1] - 2026-12-28
 
 Release candidate of 1.4.0 and the first version published after `1.3.0-RC1`. It depends on the prerelease `IATec.Shared.Application` 3.0.1-rc.1.

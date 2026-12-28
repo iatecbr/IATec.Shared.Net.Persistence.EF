@@ -336,7 +336,7 @@
           "IATec.Shared.Application": "[3.0.1-rc.1, )",
           "IATec.Shared.Domain": "[2.0.0, )",
           "IATec.Shared.Domain.EF": "[1.3.0, )",
-          "Microsoft.EntityFrameworkCore": "[10.0.8, )"
+          "Microsoft.EntityFrameworkCore": "[9.0.12, )"
         }
       },
       "FluentResults": {

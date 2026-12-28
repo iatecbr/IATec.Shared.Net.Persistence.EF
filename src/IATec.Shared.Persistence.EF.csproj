@@ -34,11 +34,9 @@
 		<PackageReference Include="IATec.Shared.Domain.EF" />
 	</ItemGroup>
 
-	<ItemGroup Condition="'$(TargetFramework)' == 'net9.0'">
-		<PackageReference Include="Microsoft.EntityFrameworkCore" />
-	</ItemGroup>
-
-	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+	<ItemGroup>
+		<!-- Minimum EF Core version for every target framework. The consumer's database provider
+		     decides whether EF Core 9 or EF Core 10 is restored, so do not raise it per target framework. -->
 		<PackageReference Include="Microsoft.EntityFrameworkCore" />
 	</ItemGroup>
 </Project>

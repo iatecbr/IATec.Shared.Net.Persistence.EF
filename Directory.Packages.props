@@ -5,8 +5,9 @@
     <PackageVersion Include="IATec.Shared.Application" Version="3.0.1-rc.1" />
     <PackageVersion Include="IATec.Shared.Domain" Version="2.0.0" />
     <PackageVersion Include="IATec.Shared.Domain.EF" Version="1.3.0" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="9.0.12" Condition="'$(TargetFramework)' == 'net9.0'" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.8" Condition="'$(TargetFramework)' == 'net10.0'" />
+    <!-- Minimum EF Core version of the package on net9.0 and net10.0. Projects that test or demonstrate
+         EF Core 10 set VersionOverride on their own PackageReference. -->
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="9.0.12" />
 
     <!-- Samples and integration tests -->
     <PackageVersion Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.8" />
