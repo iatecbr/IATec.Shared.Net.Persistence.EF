@@ -7,37 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.4.1-rc.1] - 2026-12-24
+## [1.4.0-rc.1] - 2026-12-28
+
+Release candidate of 1.4.0 and the first version published after `1.3.0-RC1`. It depends on the prerelease `IATec.Shared.Application` 3.0.1-rc.1.
 
 ### Added
-- Added `samples/IATec.Shared.Persistence.EF.Samples`, a runnable example for `Ordering` and both `PaginateAsync` overloads.
+
+- `PagePaginate.PaginateAsync` in the `IATec.Shared.EF.Repository.Extensions` namespace, with one overload that keeps the item type and one that projects with a selector. Both run `CountAsync` and `ToListAsync`, accept a `CancellationToken` and return `Result<Page<T>>`. The selector is an `Expression<Func<TSource, TResult>>` applied before `Skip`/`Take`. A negative page, a non-positive limit or an offset above `int.MaxValue` returns a failed `Result`.
+- `net9.0` target with EF Core 9.0.12, next to the existing `net10.0` target with EF Core 10.0.8, so the package works with providers that only support EF Core 9 (Pomelo MySQL).
+- Package dependencies on `IATec.Shared.Application` (source of `FilterParams` and `Page<T>`) and `FluentResults` 4.0.0.
+- Integration tests against real PostgreSQL and MySQL databases (Testcontainers) in `tests/`. They run locally and are not part of `azure-pipelines.yml`.
+- `samples/IATec.Shared.Persistence.EF.Samples`, a runnable example for `Ordering` and both `PaginateAsync` overloads.
+- The NuGet package now contains the README and declares the MIT license expression.
 
 ### Changed
-- Moved package version ownership to `eng/versions.json`, matching the independent package versioning convention used by `IATec.Shared.Net.Report`.
-- Centralized dependency versions in `Directory.Packages.props` and committed restore lock files.
-- Updated package metadata to include the root README and MIT license expression.
-- Updated the README with the Samples entry point, version source, provider matrix and API coverage.
 
-## [1.4.0] - 2026-12-24
-### Added
-- Added `PagePaginate.PaginateAsync` in the `IATec.Shared.EF.Repository.Extensions` namespace.
-- Added database-side expression projection, asynchronous EF Core execution, cancellation support and validation for page parameters.
-- Added `IATec.Shared.Application` 3.0.0 as the source of `FilterParams` and `Page<T>`.
-- Multi-targeted the package for `net9.0`/EF Core 9 and `net10.0`/EF Core 10 so MySQL/Pomelo and PostgreSQL/Npgsql can be tested against compatible provider versions.
-- Added real-database integration test projects for PostgreSQL and MySQL using Testcontainers.
-
-### Changed
-- `IATec.Shared.Persistence.EF` now publishes as `IATec.Shared.EF.Repository` version `1.4.0`.
+- The package version is read from `eng/versions.json` (same convention as `IATec.Shared.Net.Report`) instead of the project file.
+- Dependency versions are centralized in `Directory.Packages.props` and restored with committed lock files.
 
 ## [1.3.0-RC1] - 2026-11-04
 
 ### Changed
 - Removed `ILogDispatcher` from the `GenericWriteRepository` constructor. Audit coordination was moved out of the core repository library so the repository remains responsible only for persistence operations.
-
-## [1.3.0] - 2026-09-22
-
-### Fixed
-- Fixed audit owner resolution for added entities: the owner is now resolved after persistence, when database-generated identity values are available, while log content is captured before saving for deleted entities.
 
 ## [1.2.0] - 2026-05-21
 

@@ -30,7 +30,7 @@ This library provides generic repository patterns, transaction management, and q
 Add the package reference to your `.csproj`:
 
 ```xml
-<PackageReference Include="IATec.Shared.EF.Repository" Version="1.4.1-rc.1" />
+<PackageReference Include="IATec.Shared.EF.Repository" Version="1.4.0-rc.1" />
 ```
 
 ---
@@ -138,7 +138,7 @@ The solution contains real-database test projects:
 - `IATec.Shared.Persistence.EF.Tests.PostgreSql`: .NET 10, EF Core 10 and PostgreSQL.
 - `IATec.Shared.Persistence.EF.Tests.MySql`: .NET 9, EF Core 9 and MySQL/Pomelo.
 
-The tests use Testcontainers. On this Mac, start Podman and run them with the Podman socket and the resource reaper disabled:
+The tests use Testcontainers and need a container runtime. They are not run by `azure-pipelines.yml`, because the `IATec-Builds-Agents` pool has no container runtime, so run them locally before publishing. With Podman on macOS, start the Podman machine and point Testcontainers to its socket with the resource reaper disabled:
 
 ```bash
 export DOCKER_HOST="unix://$(podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.Path}}')"

@@ -45,10 +45,6 @@ steps:
 
   - script: dotnet build --configuration $(buildConfiguration)
     displayName: 'Dotnet build'
-  - script: dotnet test --configuration $(buildConfiguration) --no-build
-    displayName: 'Dotnet test'
-    env:
-      DOTNET_ROLL_FORWARD: Major
 
   - task: DotNetCoreCLI@2
     inputs:
