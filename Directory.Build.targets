@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup Condition="'$(IsPackable)' != 'false' AND '$(PackageId)' != '' AND Exists('$(MSBuildThisFileDirectory)eng/versions.json')">
+    <_VersionsJsonContent>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)eng/versions.json'))</_VersionsJsonContent>
+    <_ResolvedPackageVersion>$([System.Text.RegularExpressions.Regex]::Match($(_VersionsJsonContent), '&quot;$(PackageId)&quot;\s*:\s*\{\s*&quot;version&quot;\s*:\s*&quot;([^&quot;]+)').Groups[1].Value)</_ResolvedPackageVersion>
+    <PackageVersion Condition="'$(_ResolvedPackageVersion)' != ''">$(_ResolvedPackageVersion)</PackageVersion>
+    <Version Condition="'$(_ResolvedPackageVersion)' != ''">$(_ResolvedPackageVersion)</Version>
+  </PropertyGroup>
+
+  <Target Name="ValidatePackageVersionEntry"
+          BeforeTargets="Build"
+          Condition="'$(IsPackable)' != 'false' AND '$(PackageId)' != '' AND Exists('$(MSBuildThisFileDirectory)eng/versions.json')">
+    <Error Condition="'$(_ResolvedPackageVersion)' == ''"
+           Text="eng/versions.json has no version entry for package $(PackageId)." />
+  </Target>
+</Project>

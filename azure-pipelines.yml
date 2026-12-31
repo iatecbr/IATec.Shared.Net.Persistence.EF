@@ -36,8 +36,8 @@ steps:
     inputs:
       targetType: 'inline'
       script: |
-        $version = [xml](Get-Content  src/IATec.Shared.Persistence.EF.csproj)
-        $packageVersion = $version.Project.PropertyGroup.Version
+        $versions = Get-Content eng/versions.json -Raw | ConvertFrom-Json
+        $packageVersion = $versions.'IATec.Shared.EF.Repository'.version
         Write-Host "##vso[task.setvariable variable=packageVersion]$packageVersion"
 
   - task: NuGetAuthenticate@0
