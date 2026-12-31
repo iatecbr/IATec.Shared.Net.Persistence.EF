@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-31
+
+First stable 2.0.0. Same code as `2.0.0-rc.1`; the only change is the dependency on the final `IATec.Shared.Application` 3.0.0 instead of `3.0.0-rc.1`. The breaking changes and additions are listed under `2.0.0-rc.1`.
+
 ## [2.0.0-rc.1] - 2026-12-28
 
 Release candidate of 2.0.0, the first major version after `1.2.0`, the last stable version. It depends on the prerelease `IATec.Shared.Application` 3.0.0-rc.1.
